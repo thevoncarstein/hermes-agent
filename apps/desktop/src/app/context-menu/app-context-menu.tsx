@@ -226,34 +226,6 @@ function hasCuttableSelection(formField: HTMLInputElement | HTMLTextAreaElement 
   return formField ? (formField.selectionStart ?? 0) !== (formField.selectionEnd ?? 0) : selectionText.length > 0
 }
 
-/** A chat path link (folder or file on this machine): open it, show it in the
- *  OS file manager, or copy it. No section when the click missed one. */
-/** A click on a link, path link, image or editable field gets this app's menu, not the pane's bare one. */
-function targetOwnsMenu(target: ContextMenuDomTarget): boolean {
-  return Boolean(target.linkUrl || target.localPath || target.onImage || target.editable)
-}
-
-function localPathSections(path: string, t: Translations): ReactNode[][] {
-  if (!path) {
-    return []
-  }
-
-  const copy = t.contextMenu
-
-  return [
-    [
-      <Item icon="folder-opened" key="path-open" label={copy.path.open} onSelect={() => openExternalLink(path)} />,
-      <Item
-        icon="folder"
-        key="path-open-location"
-        label={pickRevealLabel(t.fileMenu.revealFinder, t.fileMenu.revealExplorer, t.fileMenu.revealFileManager)}
-        onSelect={() => void revealFile(path)}
-      />,
-      <Item icon="copy" key="path-copy" label={t.fileMenu.copyPath} onSelect={() => void copyFilePath(path)} />
-    ]
-  ]
-}
-
 function copyDomImage(imageUrl: string) {
   if (window.hermesDesktop?.contextMenuCopyImage) {
     void window.hermesDesktop.contextMenuCopyImage()
@@ -262,7 +234,11 @@ function copyDomImage(imageUrl: string) {
   }
 }
 
-function domImageSection(target: ContextMenuDomTarget, copy: Translations['contextMenu'], openInApp: boolean): ReactNode[] {
+function domImageSection(
+  target: ContextMenuDomTarget,
+  copy: Translations['contextMenu'],
+  openInApp: boolean
+): ReactNode[] {
   const imageIsWeb = isWebUrl(target.imageUrl)
 
   return [
@@ -314,6 +290,34 @@ function domImageSection(target: ContextMenuDomTarget, copy: Translations['conte
       />
     ) : null
   ].filter(Boolean)
+}
+
+/** A click on a link, path link, image or editable field gets this app's menu, not the pane's bare one. */
+function targetOwnsMenu(target: ContextMenuDomTarget): boolean {
+  return Boolean(target.linkUrl || target.localPath || target.onImage || target.editable)
+}
+
+/** A chat path link (folder or file on this machine): open it, show it in the
+ *  OS file manager, or copy it. No section when the click missed one. */
+function localPathSections(path: string, t: Translations): ReactNode[][] {
+  if (!path) {
+    return []
+  }
+
+  const copy = t.contextMenu
+
+  return [
+    [
+      <Item icon="folder-opened" key="path-open" label={copy.path.open} onSelect={() => openExternalLink(path)} />,
+      <Item
+        icon="folder"
+        key="path-open-location"
+        label={pickRevealLabel(t.fileMenu.revealFinder, t.fileMenu.revealExplorer, t.fileMenu.revealFileManager)}
+        onSelect={() => void revealFile(path)}
+      />,
+      <Item icon="copy" key="path-copy" label={t.fileMenu.copyPath} onSelect={() => void copyFilePath(path)} />
+    ]
+  ]
 }
 
 function domSections(
@@ -836,8 +840,16 @@ export function AppContextMenu() {
     >
       <DropdownMenuTrigger asChild>
         {/* A zero-size anchor at the click point: the menu positions against
-            it exactly like a real trigger. */}
-        <span aria-hidden style={{ left: open.x, position: 'fixed', top: open.y }} />
+            it exactly like a real trigger. Convert viewport click coords into
+            CSS px when the Webapp applies CSS zoom on <html>. */}
+        <span
+          aria-hidden
+          style={{
+            left: `calc(${open.x}px / var(--browser-ui-scale, 1))`,
+            position: 'fixed',
+            top: `calc(${open.y}px / var(--browser-ui-scale, 1))`
+          }}
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"

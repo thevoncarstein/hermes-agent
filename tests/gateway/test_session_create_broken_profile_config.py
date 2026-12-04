@@ -1,6 +1,6 @@
 """A profile whose config.yaml cannot be parsed refuses session.create by name, not as a crash.
 
-The terminal policy fails closed on an unparseable profile config (tools/terminal_scope.py), and that
+The terminal policy fails closed on an unparseable profile config (terminal_backends/terminal_scope.py), and that
 refusal escaped the authority dispatch as an exception the WebSocket boundary answered as -32603
 ``internal error``: the desktop showed "Session unavailable: internal error" with no hint that a merge
 had left conflict markers in the profile's config.yaml.
@@ -9,6 +9,10 @@ import json
 from types import SimpleNamespace
 
 import pytest
+
+from tests.gateway.fixtures.storage_handles import close_storage_handles, storage_handle
+
+pytestmark = pytest.mark.usefixtures('authority_cwd_in_tmp')  # symbolic profile_id: a relative home
 
 _CONFLICTED = """<<<<<<< HEAD
 model:
@@ -26,19 +30,20 @@ def _owner(home, monkeypatch):
     from gateway.session import SessionStore
     from gateway.session_authority import SessionAuthority
     from gateway.session_controls import AuthorityConnection
-    import hermes_state_runtime as rt
     home.mkdir(parents=True, exist_ok=True)
     (home / 'config.yaml').write_text(json.dumps({'model': {'default': 'm'}}))
     monkeypatch.setenv('HERMES_HOME', str(home))
     monkeypatch.setattr(run, '_hermes_home', home)
+    persistence = storage_handle(home)
     store = SessionStore(home / 'sessions', GatewayConfig())
-    db = store._db
-    runner = SimpleNamespace(session_store=store, _session_db=db, adapters={}, _draining=False,
+    # production: the routing store and the authority share the profile's state.db
+    store._db, store._persistence_beside = persistence, lambda pinned: pinned
+    runner = SimpleNamespace(session_store=store, _session_db=persistence, adapters={}, _draining=False,
                              _evict_cached_agent=lambda route: None, _cached_agent_for=lambda route: None,
                              _handle_message=None, _peek_session_state=lambda key: None)
     runner._adapter_for_source = lambda source: runner.adapters.get(source.platform)
-    authority = SessionAuthority(runner, profile_id='creative', instance_id='owner', db=db,
-                                 epoch=rt.begin_runtime_epoch(db, instance_id='owner'))
+    authority = SessionAuthority(runner, profile_id='creative', instance_id='owner', persistence=persistence,
+                                 epoch=persistence.runtime.begin_epoch(instance_id='owner'))
     runner.session_authority = authority
     return store, authority, AuthorityConnection(authority, object(), {'user_id': 'human'})
 
@@ -74,7 +79,7 @@ async def test_create_on_a_profile_with_a_conflicted_config_names_the_file(tmp_p
 def test_the_refusal_scope_keeps_the_file_a_later_read_names(tmp_path):
     """Production reaches the dispatch through the refusal scope a turn binds up front, not the direct
     raise: the file to fix must survive that hop."""
-    from tools.terminal_scope import (
+    from terminal_backends.terminal_scope import (
         TerminalPolicyUnavailable, prepare_profile_terminal_scope, reset_terminal_scope, set_terminal_scope,
         terminal_env)
     (tmp_path / 'config.yaml').write_text(_CONFLICTED)

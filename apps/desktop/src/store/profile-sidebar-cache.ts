@@ -187,9 +187,7 @@ async function prefetchProfileSessions(profile: string): Promise<void> {
   }
 
   try {
-    const result = await listSidebarSessions(sidebarSessionsRequest(profile), {
-      scopeProfile: normalizeProfileKey(profile)
-    })
+    const result = await listSidebarSessions(sidebarSessionsRequest(profile))
 
     const rows = result.recents.sessions
 

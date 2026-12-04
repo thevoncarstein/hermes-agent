@@ -59,8 +59,10 @@ it('a local room sends its project folder and added folders as context, and show
   const { localProjectScope, writeGroupProjectFolder } = await import('./canonical-group-context')
 
   writeGroupProjectFolder(localProjectScope('rid', 'Room'), '/work/app')
+
   const earlier = { id: 'u1', thread: 'a', from: { kind: 'user' as const, name: 'You' }, at: 1,
     text: 'Earlier ask\n\n[Context]\n- Project folder: /work/app\n- Folder: /work/app/docs' }
+
   $groupChats.set({ Room: { log: [earlier], roomId: 'rid', watermarks: {}, sessions: {} } as never })
   pickPaths.mockResolvedValue(['/work/app/src'])
   render(<GroupChatWorkspace group="Room" members={[{ name: 'builder' }] as never} />)

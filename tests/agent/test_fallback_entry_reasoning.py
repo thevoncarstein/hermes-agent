@@ -3,7 +3,7 @@
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from agent.route_binding import _reresolve_fallback_reasoning_config
+from agent.chat_completion_helpers import _reresolve_fallback_reasoning_config
 
 _CONFIG = {"agent": {"reasoning_effort": "low", "reasoning_overrides": {"fb-model": "medium"}}}
 

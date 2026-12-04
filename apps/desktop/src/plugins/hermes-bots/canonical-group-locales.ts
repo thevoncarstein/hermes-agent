@@ -37,8 +37,6 @@ export interface CanonicalGroupMessages extends GroupReasonMessages {
   chooseProjectFolder: string
   noProjectFolder: string
   projectFolderHint: string
-  deleteGroup: string
-  deleteGroupWarning: string
   removeAttachment: string
   uploadFailed: string
   memberWorking: string
@@ -207,8 +205,6 @@ export const CANONICAL_GROUP_LOCALES = {
     chooseProjectFolder: 'Choose…',
     noProjectFolder: 'No project folder',
     projectFolderHint: 'Members read this folder for context in every message.',
-    deleteGroup: 'Delete group',
-    deleteGroupWarning: 'Stops any running work and removes this group from Bots. Its history is not kept.',
     removeAttachment: 'Remove attachment',
     uploadFailed: 'Upload failed',
     memberWorking: 'Working',
@@ -374,8 +370,6 @@ export const CANONICAL_GROUP_LOCALES = {
     chooseProjectFolder: '選択…',
     noProjectFolder: 'プロジェクトフォルダーなし',
     projectFolderHint: 'メンバーはすべてのメッセージでこのフォルダーをコンテキストとして参照します。',
-    deleteGroup: 'グループを削除',
-    deleteGroupWarning: '実行中の処理を停止し、このグループをボットから削除します。履歴は保持されません。',
     removeAttachment: '添付ファイルを削除',
     uploadFailed: 'アップロードに失敗しました',
     memberWorking: '作業中',
@@ -541,8 +535,6 @@ export const CANONICAL_GROUP_LOCALES = {
     chooseProjectFolder: '选择…',
     noProjectFolder: '无项目文件夹',
     projectFolderHint: '成员在每条消息中都会读取此文件夹作为上下文。',
-    deleteGroup: '删除群组',
-    deleteGroupWarning: '停止所有正在进行的工作，并从机器人中移除此群组。其历史记录不会保留。',
     removeAttachment: '移除附件',
     uploadFailed: '上传失败',
     memberWorking: '工作中',
@@ -708,8 +700,6 @@ export const CANONICAL_GROUP_LOCALES = {
     chooseProjectFolder: '選擇…',
     noProjectFolder: '無專案資料夾',
     projectFolderHint: '成員在每則訊息中都會讀取此資料夾作為上下文。',
-    deleteGroup: '刪除群組',
-    deleteGroupWarning: '停止所有進行中的工作，並從機器人中移除此群組。其歷史紀錄不會保留。',
     removeAttachment: '移除附件',
     uploadFailed: '上傳失敗',
     memberWorking: '工作中',
@@ -875,8 +865,6 @@ export const CANONICAL_GROUP_LOCALES = {
     chooseProjectFolder: 'اختيار…',
     noProjectFolder: 'لا يوجد مجلد مشروع',
     projectFolderHint: 'يقرأ الأعضاء هذا المجلد كسياق في كل رسالة.',
-    deleteGroup: 'حذف المجموعة',
-    deleteGroupWarning: 'يوقف أي عمل جارٍ ويزيل هذه المجموعة من الروبوتات. لا يُحتفظ بسجلها.',
     removeAttachment: 'إزالة المرفق',
     uploadFailed: 'فشل الرفع',
     memberWorking: 'يعمل',
@@ -1045,8 +1033,6 @@ export const CANONICAL_GROUP_LOCALES = {
     chooseProjectFolder: 'Выбрать…',
     noProjectFolder: 'Без папки проекта',
     projectFolderHint: 'Участники читают эту папку как контекст в каждом сообщении.',
-    deleteGroup: 'Удалить группу',
-    deleteGroupWarning: 'Останавливает текущую работу и удаляет эту группу из ботов. История не сохраняется.',
     removeAttachment: 'Удалить вложение',
     uploadFailed: 'Не удалось загрузить файл',
     memberWorking: 'Работает',
@@ -1214,8 +1200,6 @@ export const CANONICAL_GROUP_LOCALES = {
     chooseProjectFolder: 'Choisir…',
     noProjectFolder: 'Aucun dossier de projet',
     projectFolderHint: 'Les membres lisent ce dossier comme contexte à chaque message.',
-    deleteGroup: 'Supprimer le groupe',
-    deleteGroupWarning: 'Arrête tout travail en cours et retire ce groupe des bots. Son historique n’est pas conservé.',
     removeAttachment: 'Retirer la pièce jointe',
     uploadFailed: 'Échec du téléversement',
     memberWorking: 'En cours',
@@ -1384,8 +1368,6 @@ export const CANONICAL_GROUP_LOCALES = {
     chooseProjectFolder: 'Auswählen…',
     noProjectFolder: 'Kein Projektordner',
     projectFolderHint: 'Mitglieder lesen diesen Ordner bei jeder Nachricht als Kontext.',
-    deleteGroup: 'Gruppe löschen',
-    deleteGroupWarning: 'Stoppt laufende Arbeit und entfernt diese Gruppe aus den Bots. Der Verlauf wird nicht behalten.',
     removeAttachment: 'Anhang entfernen',
     uploadFailed: 'Hochladen fehlgeschlagen',
     memberWorking: 'Arbeitet',
@@ -1553,8 +1535,6 @@ export const CANONICAL_GROUP_LOCALES = {
     chooseProjectFolder: 'Elegir…',
     noProjectFolder: 'Sin carpeta de proyecto',
     projectFolderHint: 'Los miembros leen esta carpeta como contexto en cada mensaje.',
-    deleteGroup: 'Eliminar grupo',
-    deleteGroupWarning: 'Detiene el trabajo en curso y quita este grupo de los bots. Su historial no se conserva.',
     removeAttachment: 'Quitar adjunto',
     uploadFailed: 'Error al subir',
     memberWorking: 'Trabajando',

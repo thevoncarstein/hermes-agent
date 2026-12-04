@@ -113,7 +113,7 @@ describe('profile sidebar cache', () => {
     await flush()
 
     // A native grant reads only the profile it is scoped to (403 profile_scope_mismatch).
-    expect(listSidebarSessions).toHaveBeenCalledWith(sidebarSessionsRequest('writer'), { scopeProfile: 'writer' })
+    expect(listSidebarSessions).toHaveBeenCalledWith(sidebarSessionsRequest('writer'))
     // The profile's own tree, not the all-profiles REST aggregate.
     expect(request).toHaveBeenCalledWith('projects.tree', { preview_limit: 3, profile: 'writer' })
     expect(hermes.hermesApi).not.toHaveBeenCalled()
